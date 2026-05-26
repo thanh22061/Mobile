@@ -13,9 +13,9 @@ export default function SplashScreen() {
         style={styles.overlay}
       >
         <View style={styles.logoContainer}>
-          <Image source={require('../../assets/Manapet-logo.png')} style={styles.logoImage} />
-          <Text style={styles.brandName}>ManaPet Shop</Text>
-          <Text style={styles.slogan}>Companion for your life</Text>
+          <Image source={require('../../assets/fruitshop-logo.png')} style={styles.logoImage} />
+          <Text style={styles.brandName}>ManaFruit Shop</Text>
+          <Text style={styles.slogan}>Trái cây tươi ngon mỗi ngày</Text>
         </View>
 
         <View style={styles.footer}>

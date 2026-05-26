@@ -67,11 +67,18 @@ export const AppProvider = ({ children }) => {
   const completeOnboarding = async () => {
     try {
       await AsyncStorage.setItem('alreadyLaunched', 'true');
-      setIsFirstLaunch(false);
-      setIsLoading(true);
+    } catch (error) {
+      console.log("Complete Onboarding Error (AsyncStorage):", error);
+    }
+
+    // Luôn cập nhật state cục bộ để chuyển trang, tránh bị kẹt ở Onboarding khi AsyncStorage lỗi
+    setIsFirstLaunch(false);
+    setIsLoading(true);
+
+    try {
       await loadSavedSession();
     } catch (error) {
-      console.log("Complete Onboarding Error:", error);
+      console.log("Load Session Error in Onboarding:", error);
     } finally {
       finishSplash();
     }

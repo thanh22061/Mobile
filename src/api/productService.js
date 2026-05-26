@@ -72,7 +72,7 @@ export const mapApiProduct = (product, index = 0) => {
 
   return {
     id: product.id,
-    name: product.name ?? product.productName ?? 'Sản phẩm ManaPet',
+    name: product.name ?? product.productName ?? 'Sản phẩm ManaFruit',
     description: description && description !== 'string' ? description : 'Chưa có mô tả cho sản phẩm này.',
     price,
     imageUrl,

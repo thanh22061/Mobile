@@ -79,7 +79,7 @@ export function CartScreen({ navigation }: any) {
             <View style={styles.infoRow}>
               <View style={styles.itemCopy}>
                 <Text style={styles.itemName}>{line.product.name}</Text>
-                <Text style={styles.itemSize}>{line.product.category?.name ?? line.product.size ?? 'Sản phẩm ManaPet'}</Text>
+                <Text style={styles.itemSize}>{line.product.category?.name ?? line.product.size ?? 'Sản phẩm ManaFruit'}</Text>
               </View>
               <Text style={styles.itemPrice}>{formatCurrency(line.product.price * line.quantity)}</Text>
             </View>

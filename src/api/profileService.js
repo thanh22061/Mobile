@@ -84,7 +84,7 @@ export const profileService = {
     return {
       id: profile?.id ?? data?.id,
       username: data?.username ?? profile?.username,
-      fullName: profile?.fullName ?? data?.fullName ?? data?.username ?? 'Khách hàng ManaPet',
+      fullName: profile?.fullName ?? data?.fullName ?? data?.username ?? 'Khách hàng ManaFruit',
       email: profile?.email ?? data?.email,
       phone: profile?.phone ?? data?.phone,
       address: profile?.address ?? data?.address,

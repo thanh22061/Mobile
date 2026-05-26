@@ -12,26 +12,26 @@ const placeholderImage = require('../../assets/placeholder.png');
 const communityBlueprints = [
   {
     id: 'community-1',
-    title: 'Chia sẻ đón bé về nhà',
-    copy: 'Chuẩn bị góc ngủ, bát ăn và lịch sinh hoạt trong 7 ngày đầu để bé quen nhanh hơn.',
-    meta: 'Cộng đồng • 12 phản hồi',
+    title: 'Mẹo bảo quản hoa quả tươi lâu',
+    copy: 'Bí quyết bảo quản sầu riêng, măng cụt và chôm chôm trong tủ lạnh vẫn giữ nguyên vị ngon ngọt.',
+    meta: 'Kinh nghiệm • 15 phản hồi',
     badge: 'Mới',
-    icon: 'people-outline',
+    icon: 'bulb-outline',
     tint: '#FFF0E6'
   },
   {
     id: 'community-2',
-    title: 'Ảnh từ khách hàng ManaPet',
-    copy: 'Những khoảnh khắc nhận bé mới về nhà và cách sắp xếp không gian thật gọn gàng.',
-    meta: 'Chia sẻ • 8 phút trước',
+    title: 'Ảnh từ khách hàng ManaFruit',
+    copy: 'Những đĩa hoa quả tươi ngon, hấp dẫn được bày biện đẹp mắt từ chính khách hàng của shop.',
+    meta: 'Chia sẻ • 5 phút trước',
     badge: 'Hot',
     icon: 'camera-outline',
     tint: '#FCEED9'
   },
   {
     id: 'community-3',
-    title: 'Hỏi nhanh đáp gọn',
-    copy: 'Trao đổi nhanh về giống, tính cách và phụ kiện phù hợp trước khi chốt đơn.',
+    title: 'Hỏi đáp trái cây sạch',
+    copy: 'Trao đổi về nguồn gốc măng cụt Lái Thiêu và cách phân biệt chôm chôm nhãn chuẩn gốc.',
     meta: 'Thảo luận • đang hot',
     badge: 'Q&A',
     icon: 'chatbubbles-outline',
@@ -42,24 +42,24 @@ const communityBlueprints = [
 const knowledgeCards = [
   {
     id: 'knowledge-1',
-    title: 'Cách chọn thú cưng phù hợp',
-    copy: 'Ưu tiên tuổi, tính cách và không gian sống trước khi quyết định đón bé.',
+    title: 'Cách chọn sầu riêng Monthong ngon',
+    copy: 'Dựa vào tiếng gõ, hình dáng gai và màu sắc eo quả để chọn được trái nhiều cơm, hạt lép.',
     meta: '4 phút đọc',
-    icon: 'school-outline'
+    icon: 'book-outline'
   },
   {
     id: 'knowledge-2',
-    title: 'Dấu hiệu bé cần được kiểm tra',
-    copy: 'Bỏ ăn, lờ đờ, thở gấp hoặc lông xơ là những tín hiệu nên chú ý sớm.',
+    title: 'Lợi ích sức khỏe từ măng cụt',
+    copy: 'Khám phá các kháng thể xanthone tự nhiên trong măng cụt giúp thanh nhiệt và tăng sức đề kháng.',
     meta: '3 phút đọc',
-    icon: 'medkit-outline'
+    icon: 'heart-outline'
   },
   {
     id: 'knowledge-3',
-    title: 'Mẹo giữ không gian sạch sẽ',
-    copy: 'Lịch tắm, chải lông và vệ sinh chuồng giúp bé khỏe và nhà cửa gọn hơn.',
+    title: 'Mùa vụ các loại trái cây Việt Nam',
+    copy: 'Theo dõi lịch mùa vụ để luôn mua được trái cây chín cây tự nhiên, không hóa chất bảo quản.',
     meta: '5 phút đọc',
-    icon: 'sparkles-outline'
+    icon: 'calendar-outline'
   }
 ];
 
@@ -67,13 +67,13 @@ const formatCurrency = (amount) => `${Math.round(amount || 0).toLocaleString('vi
 
 const getCategoryIcon = (name = '') => {
   const value = name.toLowerCase();
-  if (value.includes('phụ kiện') || value.includes('accessory')) {
-    return 'pricetag-outline';
+  if (value.includes('nhập khẩu') || value.includes('import')) {
+    return 'airplane-outline';
   }
-  if (value.includes('chó') || value.includes('mèo') || value.includes('pet')) {
-    return 'paw-outline';
+  if (value.includes('nội địa') || value.includes('local') || value.includes('việt nam')) {
+    return 'leaf-outline';
   }
-  return 'grid-outline';
+  return 'nutrition-outline';
 };
 
 export default function HomeScreen({ navigation }) {

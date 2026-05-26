@@ -7,7 +7,7 @@ export type TabKey = 'Home' | 'Shop' | 'Favorite' | 'Cart' | 'Profile';
 
 const tabs = [
   { key: 'Home' as TabKey, label: 'Trang chủ', icon: 'home', family: 'material' },
-  { key: 'Shop' as TabKey, label: 'Cửa hàng', icon: 'paw', family: 'fontAwesome' },
+  { key: 'Shop' as TabKey, label: 'Cửa hàng', icon: 'leaf', family: 'fontAwesome' },
   { key: 'Favorite' as TabKey, label: 'Yêu thích', icon: 'heart-outline', family: 'ionicons' },
   { key: 'Cart' as TabKey, label: 'Giỏ hàng', icon: 'shopping-cart', family: 'material' },
   { key: 'Profile' as TabKey, label: 'Tài khoản', icon: 'person-outline', family: 'ionicons' }

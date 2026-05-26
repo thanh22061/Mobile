@@ -55,7 +55,7 @@ export default function ProfileScreen({ navigation }) {
 
   const displayProfile = useMemo(() => {
     return {
-      fullName: profile?.fullName ?? user?.fullName ?? user?.username ?? 'Khách hàng ManaPet',
+      fullName: profile?.fullName ?? user?.fullName ?? user?.username ?? 'Khách hàng ManaFruit',
       username: profile?.username ?? user?.username ?? 'Chưa cập nhật',
       email: profile?.email ?? user?.email ?? 'Chưa cập nhật email',
       phone: profile?.phone ?? user?.phone ?? 'Chưa cập nhật số điện thoại',
@@ -73,7 +73,7 @@ export default function ProfileScreen({ navigation }) {
         {error ? (
           <View style={styles.errorBanner}>
             <Ionicons name="cloud-offline-outline" size={17} color={colors.primary} />
-            <Text style={styles.errorText}>Không tải được hồ sơ từ API ManaPet.</Text>
+            <Text style={styles.errorText}>Không tải được hồ sơ từ API ManaFruit.</Text>
           </View>
         ) : null}
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, Animated, TouchableOpacity, Image, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Animated, TouchableOpacity, Image, Dimensions, ImageBackground } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAppContext } from '../context/AppContext';
 
@@ -8,24 +8,21 @@ const { width, height } = Dimensions.get('window');
 const DATA = [
   { 
     id: '1', 
-    title: 'Chào mừng bạn!', 
-    desc: 'Nơi tình yêu bắt đầu cho những người bạn bốn chân của bạn.', 
+    title: 'Trái cây tươi sạch!', 
+    desc: 'Cung cấp các loại trái cây nội địa và nhập khẩu tươi sạch, an toàn 100% cho sức khỏe.', 
     img: require('../../assets/onboarding1.png'),
-    type: 'normal'
   },
   { 
     id: '2', 
-    title: 'Chăm sóc tận tâm', 
-    desc: 'Tìm kiếm thức ăn, phụ kiện và dịch vụ chăm sóc sức khỏe tốt nhất.', 
+    title: 'Tuyển chọn kỹ lưỡng', 
+    desc: 'Trái cây được chọn lựa từng quả từ nhà vườn uy tín, đảm bảo giữ nguyên hương vị tự nhiên.', 
     img: require('../../assets/onboarding2.png'),
-    type: 'normal'
   },
   { 
     id: '3', 
-    title: 'Sẵn sàng chưa?', 
-    desc: 'Bắt đầu hành trình cùng người bạn mới ngay hôm nay.', 
+    title: 'Giao hàng siêu tốc', 
+    desc: 'Đặt hàng nhanh chóng, đóng gói cẩn thận và giao tận tay bạn vẫn giữ trọn vẹn độ tươi ngon.', 
     img: require('../../assets/onboarding3.png'),
-    type: 'full' // Dùng để nhận diện màn hình thứ 3
   },
 ];
 
@@ -40,51 +37,61 @@ export default function OnboardingScreen() {
   };
 
   const renderItem = ({ item, index }) => {
-    const isFull = item.type === 'full';
-
     return (
       <View style={styles.slide}>
-        {/* Khối màu cam xoay nhẹ phía sau (Decoration Box) */}
-        {!isFull && (
-          <View style={[styles.decorBox, { transform: [{ rotate: index % 2 === 0 ? '-35deg' : '35deg' }] }]} />
-        )}
+        {/* Khối decor mờ ảo phía sau */}
+        <View style={[styles.decorBox, { transform: [{ rotate: index % 2 === 0 ? '-15deg' : '15deg' }] }]} />
 
-        <View style={isFull ? styles.fullImageContainer : styles.imageContainer}>
+        <View style={styles.imageContainer}>
           <Image 
             source={item.img} 
-            style={isFull ? styles.imageFull : styles.image} 
-            resizeMode={isFull ? "cover" : "contain"} 
+            style={styles.image} 
+            resizeMode="contain" 
           />
-          
-          {/* ➕ Thêm lớp mờ này cho màn hình thứ 3 */}
-          {isFull && (
-            <LinearGradient
-              colors={['transparent', 'rgba(255, 245, 240, 0.8)', '#FFF5F0']}
-              style={styles.gradientBlur}
-            />
-          )}
         </View>
 
-        {/* Phần Card nội dung phía dưới */}
-        <View style={[styles.contentCard, isFull && styles.contentCardFull]}>
-           {/* Indicator nằm trong Card giống hình */}
-           <View style={styles.indicatorContainer}>
+        <View style={styles.contentCard}>
+          {/* Indicator */}
+          <View style={styles.indicatorContainer}>
             {DATA.map((_, i) => {
               const dotWidth = scrollX.interpolate({
                 inputRange: [(i - 1) * width, i * width, (i + 1) * width],
                 outputRange: [8, 20, 8],
                 extrapolate: 'clamp'
               });
-              return <Animated.View key={i} style={[styles.dot, { width: dotWidth, opacity: currentIndex === i ? 1 : 0.3 }]} />;
+              return (
+                <Animated.View 
+                  key={i} 
+                  style={[
+                    styles.dot, 
+                    { 
+                      width: dotWidth, 
+                      backgroundColor: currentIndex === i ? '#C46312' : '#E5C2A3',
+                      opacity: currentIndex === i ? 1 : 0.5 
+                    }
+                  ]} 
+                />
+              );
             })}
           </View>
 
           <Text style={styles.title}>{item.title}</Text>
           <Text style={styles.desc}>{item.desc}</Text>
 
-          <TouchableOpacity onPress={currentIndex === DATA.length - 1 ? handleDone : () => slidesRef.current.scrollToIndex({ index: currentIndex + 1 })}>
-            <LinearGradient colors={['#A65215', '#F2A365']} start={{x: 0, y: 0}} end={{x: 1, y: 0}} style={styles.btn}>
-              <Text style={styles.btnText}>{currentIndex === DATA.length - 1 ? "Bắt đầu ngay →" : "Tiếp theo →"}</Text>
+          <TouchableOpacity 
+            activeOpacity={0.8}
+            onPress={currentIndex === DATA.length - 1 ? handleDone : () => slidesRef.current.scrollToIndex({ index: currentIndex + 1 })}
+            style={styles.buttonWrapper}
+          >
+            <LinearGradient 
+              colors={['#C46312', '#FF9C66']} 
+              start={{x: 0, y: 0}} 
+              end={{x: 1, y: 0}} 
+              style={styles.btn}
+            >
+              <Text style={styles.btnText}>
+                {currentIndex === DATA.length - 1 ? "Bắt đầu ngay →" : "Tiếp theo →"}
+              </Text>
             </LinearGradient>
           </TouchableOpacity>
         </View>
@@ -93,8 +100,11 @@ export default function OnboardingScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Lớp phủ mờ mờ ở giữa màn hình (Background Gradient mờ) */}
+    <ImageBackground 
+      source={require('../../assets/splash_bg.png')} 
+      style={styles.container}
+      resizeMode="cover"
+    >
       <View style={styles.blurOverlay} />
       
       <FlatList
@@ -106,76 +116,113 @@ export default function OnboardingScreen() {
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: scrollX } } }], { useNativeDriver: false })}
         onMomentumScrollEnd={(e) => setCurrentIndex(Math.round(e.nativeEvent.contentOffset.x / width))}
         ref={slidesRef}
+        style={{ flex: 1 }}
       />
-    </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFF5F0' },
+  container: { 
+    flex: 1, 
+    backgroundColor: '#FFF5F0' 
+  },
   blurOverlay: {
     position: 'absolute',
     width: width,
     height: height,
-    backgroundColor: 'rgba(255, 245, 240, 0.5)', // Tạo cảm giác mờ mờ
+    backgroundColor: 'rgba(255, 255, 255, 0.45)', 
   },
-  slide: { width, alignItems: 'center' },
+  slide: { 
+    width, 
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: height * 0.08,
+    paddingBottom: height * 0.06,
+    height: '100%',
+  },
   decorBox: {
     position: 'absolute',
-    top: height * 0.15,
-    right: 20,
-    width: width * 0.5,
-    height: width * 0.6,
-    backgroundColor: '#FDE1D3',
-    borderRadius: 40,
-    zIndex: -1, // Nằm sau ảnh
+    top: height * 0.12,
+    width: width * 0.7,
+    height: width * 0.7,
+    backgroundColor: 'rgba(253, 225, 211, 0.5)',
+    borderRadius: 50,
+    zIndex: -1,
   },
   imageContainer: {
-    marginTop: height * 0.1,
     width: width * 0.8,
-    height: height * 0.45,
-    borderRadius: 40,
+    height: height * 0.38,
+    borderRadius: 36,
     overflow: 'hidden',
-    backgroundColor: 'white', // Nền trắng cho ảnh giống hình 1 & 2
-    elevation: 10,
-  },
-  fullImageContainer: {
-    width: width,
-    height: height * 0.6,
-    position: 'relative', // Quan trọng để lớp mờ bám theo container này
-  },
-  imageFull: { 
-    width: '100%', 
-    height: '100%' 
-  },
-  // ➕ Style cho hiệu ứng mờ chân ảnh
-  gradientBlur: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: 100, // Độ cao của vùng mờ, Khải có thể chỉnh tùy ý
-  },
-  
-  contentCard: {
-    width: width * 0.85,
-    backgroundColor: 'white',
-    borderRadius: 40,
-    padding: 25,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
-    position: 'absolute',
-    bottom: 40,
-    elevation: 5,
+    justifyContent: 'center',
+    elevation: 8,
+    shadowColor: '#A65215',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.12,
+    shadowRadius: 16,
   },
-  contentCardFull: {
-    bottom: 40, // Đẩy card lên đè một phần vào ảnh màn 3
+  image: {
+    width: '85%',
+    height: '85%',
   },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#402008', textAlign: 'center' },
-  desc: { fontSize: 14, color: '#888', textAlign: 'center', marginTop: 15, lineHeight: 22 },
-  
-  indicatorContainer: { flexDirection: 'row', marginBottom: 20 },
-  dot: { height: 8, borderRadius: 4, backgroundColor: '#A65215', marginHorizontal: 3 },
-  
-  btn: { width: width * 0.65, paddingVertical: 15, borderRadius: 30, alignItems: 'center', marginTop: 30 },
-  btnText: { color: 'white', fontWeight: 'bold', fontSize: 16 }
+  contentCard: {
+    width: width * 0.88,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 36,
+    paddingHorizontal: 24,
+    paddingVertical: 28,
+    alignItems: 'center',
+    elevation: 10,
+    shadowColor: '#A65215',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.15,
+    shadowRadius: 20,
+  },
+  title: { 
+    fontSize: 24, 
+    fontWeight: '900', 
+    color: '#402008', 
+    textAlign: 'center' 
+  },
+  desc: { 
+    fontSize: 14, 
+    color: '#706055', 
+    textAlign: 'center', 
+    marginTop: 12, 
+    lineHeight: 22,
+    fontWeight: '600'
+  },
+  indicatorContainer: { 
+    flexDirection: 'row', 
+    marginBottom: 20 
+  },
+  dot: { 
+    height: 8, 
+    borderRadius: 4, 
+    marginHorizontal: 4 
+  },
+  buttonWrapper: {
+    width: '100%',
+    marginTop: 24,
+  },
+  btn: { 
+    width: '100%',
+    height: 52, 
+    borderRadius: 26, 
+    alignItems: 'center', 
+    justifyContent: 'center',
+    shadowColor: '#C46312',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  btnText: { 
+    color: 'white', 
+    fontWeight: '900', 
+    fontSize: 16 
+  }
 });

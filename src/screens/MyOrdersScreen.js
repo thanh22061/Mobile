@@ -55,7 +55,7 @@ export default function MyOrdersScreen({ navigation }) {
  const renderOrder = ({ item }) => (
   <View style={styles.orderCard}>
     <View style={styles.orderHeader}>
-      <Text style={styles.orderCode}>MÃ ĐƠN: #KP-{item.id}</Text>
+      <Text style={styles.orderCode}>MÃ ĐƠN: #MF-{item.id}</Text>
       <View style={styles.statusBadge}>
         <Text style={styles.statusText}>{item.status}</Text>
       </View>
@@ -70,7 +70,7 @@ export default function MyOrdersScreen({ navigation }) {
       
       <View style={styles.orderMid}>
         <Text style={styles.productName} numberOfLines={1}>
-          {item.firstItem?.name || 'Sản phẩm ManaPet'}
+          {item.firstItem?.name || 'Sản phẩm ManaFruit'}
         </Text>
         
         <Text style={styles.qtyText}>

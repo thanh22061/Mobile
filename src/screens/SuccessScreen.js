@@ -11,8 +11,8 @@ export default function SuccessScreen({ route, navigation }) {
         <Image source={{ uri: 'https://cdn-icons-png.flaticon.com/512/190/190411.png' }} style={styles.icon} />
       </View>
       <Text style={styles.title}>Thanh toán thành công!</Text>
-      <Text style={styles.msg}>Cảm ơn bạn đã tin tưởng Kindred Paws. Đơn hàng của bạn đã được tiếp nhận.</Text>
-      <Text style={styles.code}>Mã đơn: #KP-{code}</Text>
+      <Text style={styles.msg}>Cảm ơn bạn đã tin tưởng ManaFruit. Đơn hàng của bạn đã được tiếp nhận.</Text>
+      <Text style={styles.code}>Mã đơn: #MF-{code}</Text>
 
       <TouchableOpacity style={{width: '100%', marginTop: 30}} onPress={() => navigation.navigate('MyOrders')}>
         <LinearGradient colors={['#A65215', '#F2A365']} style={styles.btn}>

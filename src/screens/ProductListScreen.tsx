@@ -13,23 +13,23 @@ const baseCategoryOptions = [
   {
     id: 'all',
     label: 'Tất cả',
-    title: 'ManaPet Shop',
-    kicker: 'CỬA HÀNG THÚ CƯNG',
-    subtitle: 'Danh sách sản phẩm và thú cưng được cập nhật hằng ngày.'
+    title: 'ManaFruit Shop',
+    kicker: 'CỬA HÀNG TRÁI CÂY',
+    subtitle: 'Danh sách trái cây tươi ngon và chất lượng được cập nhật hằng ngày.'
   },
   {
     id: 1,
-    label: 'Chó cảnh',
-    title: 'Chó cảnh',
-    kicker: 'CÚN CƯNG',
-    subtitle: 'Các bé cún đang có tại ManaPet, kèm thông tin sức khỏe và nguồn gốc.'
+    label: 'Trái cây nội địa',
+    title: 'Trái cây nội địa',
+    kicker: 'HOA QUẢ VIỆT',
+    subtitle: 'Trái cây đặc sản từ các vùng miền Việt Nam, chín tự nhiên và an toàn.'
   },
   {
     id: 2,
-    label: 'Mèo cảnh',
-    title: 'Mèo cảnh',
-    kicker: 'MÈO CƯNG',
-    subtitle: 'Các bé mèo cảnh đang sẵn sàng về nhà mới.'
+    label: 'Trái cây nhập khẩu',
+    title: 'Trái cây nhập khẩu',
+    kicker: 'HOA QUẢ NHẬP',
+    subtitle: 'Trái cây nhập khẩu chính ngạch, tươi ngon thượng hạng từ các nước.'
   }
 ];
 
@@ -45,7 +45,7 @@ const buildCategoryOptions = (categories: any[]) => {
       label: category.name,
       title: category.name,
       kicker: 'DANH MỤC',
-      subtitle: category.description ?? `Sản phẩm thuộc danh mục ${category.name} trên ManaPet.`
+      subtitle: category.description ?? `Sản phẩm thuộc danh mục ${category.name} trên ManaFruit.`
     }))
   ];
 };
@@ -313,7 +313,7 @@ export function ProductListScreen({ navigation }: any) {
         {error ? (
           <View style={styles.errorBanner}>
             <Ionicons name="cloud-offline-outline" size={17} color={colors.primary} />
-            <Text style={styles.errorText}>Không tải được dữ liệu từ API ManaPet.</Text>
+            <Text style={styles.errorText}>Không tải được dữ liệu từ API ManaFruit.</Text>
           </View>
         ) : null}
 
@@ -397,7 +397,7 @@ function FilterModal({ visible, draftFilters, setDraftFilters, categoryOptions, 
           <View style={styles.sheetHandle} />
           <View style={styles.sheetHeader}>
             <View>
-              <Text style={styles.sheetKicker}>BỘ LỌC MANAPET</Text>
+              <Text style={styles.sheetKicker}>BỘ LỌC MANAFRUIT</Text>
               <Text style={styles.sheetTitle}>Lọc sản phẩm</Text>
             </View>
             <TouchableOpacity style={styles.closeButton} onPress={onClose}>

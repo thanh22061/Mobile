@@ -68,7 +68,7 @@ const normalizeDetails = (order) => {
 
     return {
       id: item.id ?? item.productId ?? product.id ?? index,
-      name: item.productName ?? item.name ?? product.productName ?? product.name ?? 'Sản phẩm ManaPet',
+      name: item.productName ?? item.name ?? product.productName ?? product.name ?? 'Sản phẩm ManaFruit',
       image: rawImage && (typeof rawImage === 'object' || typeof rawImage === 'number') ? rawImage : resolveImage(rawImage),
       price,
       quantity,
@@ -237,7 +237,7 @@ export default function OrderDetailScreen({ route, navigation }) {
               </View>
 
               <Text style={styles.orderLabel}>MÃ ĐƠN HÀNG</Text>
-              <Text style={styles.orderCode}>#KP-{order.id ?? orderId}</Text>
+              <Text style={styles.orderCode}>#MF-{order.id ?? orderId}</Text>
               <View style={styles.heroMetaRow}>
                 <Ionicons name="calendar-outline" size={16} color={colors.muted} />
                 <Text style={styles.heroMetaText}>{formatDateTime(order.orderDate)}</Text>

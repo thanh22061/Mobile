@@ -22,9 +22,9 @@ export function BrandHeader({ showBack = false, onBackPress, onCartPress }: Bran
           </TouchableOpacity>
         ) : null}
         <View style={styles.brandRow}>
-          <Image source={require('../../assets/Manapet-logo.png')} style={styles.logo} />
+          <Image source={require('../../assets/fruitshop-logo.png')} style={styles.logo} />
           <Text style={styles.title} numberOfLines={1}>
-            ManaPet Shop
+            ManaFruit Shop
           </Text>
         </View>
       </View>

@@ -54,7 +54,7 @@ export default function TabNavigator() {
         component={ProductListScreen}
         options={{
           tabBarIcon: ({ focused }) => (
-            <TabItem icon="paw" label="Cửa hàng" focused={focused} isFontAwesome />
+            <TabItem icon="leaf" label="Cửa hàng" focused={focused} isFontAwesome />
           )
         }}
       />

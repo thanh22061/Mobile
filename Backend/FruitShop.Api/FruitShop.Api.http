@@ -1,0 +1,6 @@
+@FruitShop.Api_HostAddress = http://localhost:5245
+
+GET {{FruitShop.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

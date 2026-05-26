@@ -2,38 +2,38 @@ import 'dotenv/config'; // Nạp biến môi trường từ file .env
 
 export default {
   "expo": {
-    "name": "ManaPet Shop",
-    "slug": "mana-pet-shop",
+    "name": "ManaFruit Shop",
+    "slug": "mana-fruit-shop",
     "version": "1.0.0",
-    "scheme": "petstore-mobile",
+    "scheme": "fruitshop-mobile",
     "orientation": "portrait",
-    "icon": "./assets/Manapet-logo.png",
+    "icon": "./assets/fruitshop-logo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/Manapet-logo.png",
+      "image": "./assets/fruitshop-logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     
     "facebookAppId": process.env.FACEBOOK_APP_ID, 
-    "facebookDisplayName": "ManaPet Shop",
+    "facebookDisplayName": "ManaFruit Shop",
     "facebookScheme": `fb${process.env.FACEBOOK_APP_ID}`,
     
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.vankhai.petstore"
+      "bundleIdentifier": "com.vankhai.fruitshop"
     },
     "android": {
-      "package": "com.vankhai.petstore",
+      "package": "com.vankhai.fruitshop",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/Manapet-logo.png",
+        "foregroundImage": "./assets/fruitshop-logo.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true
     },
     "web": {
-      "favicon": "./assets/Manapet-logo.png"
+      "favicon": "./assets/fruitshop-logo.png"
     },
     "plugins": [
       "expo-web-browser"
